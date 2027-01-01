@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Mini Deck">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>Mini Deck · Provence V3.1</title>
-<link rel="stylesheet" href="./style.css?v=3.1.1">
+<title>Mini Deck · Provence V3.2</title>
+<link rel="stylesheet" href="./style.css?v=3.2">
 </head>
 <body>
 <div id="wall" class="wall"></div><div class="shade"></div>
@@ -45,7 +45,7 @@
 <div id="musicMain"><div class="track"><div class="album" id="album">♫</div><div class="track-text"><div id="trackTitle">Your listening space</div><div id="trackSub">Music Center에서 음악 선택</div></div></div>
 <div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치" disabled><span id="duration">0:00</span></div></div>
 <div id="ytPlayerBox" hidden><div id="ytPlayer"></div><div id="ytStatus" aria-live="polite"></div></div>
-<div class="transport"><button id="repeat" class="icon minor" aria-label="반복" aria-pressed="false">↻</button><button id="prev" class="icon" aria-label="이전 곡">⏮</button><button id="play" class="play" aria-label="재생">▶</button><button id="next" class="icon" aria-label="다음 곡">⏭</button></div>
+<div class="transport"><button id="repeat" class="icon minor" aria-label="반복" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M17 3l4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="prev" class="icon" aria-label="이전 곡"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M17 5.5 7 12l10 6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="play" class="play" aria-label="재생" data-playing="false"><svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button><button id="next" class="icon" aria-label="다음 곡"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="m7 5.5 10 6.5L7 18.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <a id="ytExternal" target="_blank" rel="noopener" hidden>YouTube에서 열기</a>
 
 </div>
@@ -93,6 +93,6 @@
 </div></section>
 <div id="sleepOverlay" hidden><button id="resumeDeck">화면 다시 켜기</button><small id="sleepReason">화면 유지 종료</small></div>
 <div id="toast" role="status" hidden></div>
-<script src="./app.js?v=3.1.1"></script>
-<script src="./frame.js?v=3.1.1"></script>
+<script src="./app.js?v=3.2"></script>
+<script src="./frame.js?v=3.2"></script>
 </body></html>

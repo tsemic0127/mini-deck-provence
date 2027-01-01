@@ -1,4 +1,4 @@
-# Mini Deck · Provence V3.1
+# Mini Deck · Provence V3.2
 
 iPad 6세대 가로형 4:3 데스크 대시보드. GitHub Pages 정적 웹앱.
 
@@ -8,6 +8,7 @@ iPad 6세대 가로형 4:3 데스크 대시보드. GitHub Pages 정적 웹앱.
 - 개인 액자: iPad 사진/파일 다중 선택 및 Instagram에서 내려받은 ZIP 가져오기, 앨범별 슬라이드쇼. 사진은 기기 IndexedDB에 JPEG로 최대 1200px 축소 저장하며 서버에 업로드하지 않음. 사진 3,000장, 파일당 35MB, 표준 ZIP 2GB 이하; 분할/암호화 ZIP, ZIP64 및 일부 이미지 형식 미지원. Safari 사이트 데이터 삭제 또는 저장 공간 정리 시 사라질 수 있음. Instagram 실시간 연동 아님.
 - 화면: 가로 화면 높이에 맞춰 상하 행을 구분. 작은 뷰포트에서는 겹침 대신 스크롤.
 - 주식: KOSPI 및 SOXL의 가격과 전일 대비 등락률만 표시. 네이버 금융 직접 조회, 선택 가능한 개인 Twelve Data API 키, SOXL TradingView 숫자형 위젯 보조. 외부 제공처의 브라우저 연결/플랜 제한으로 값이 표시되지 않을 수 있으며 이 경우 저장값 또는 원문 링크를 제공. 시세는 지연 가능.
+- 음악 위젯: 이전/재생·일시 정지/다음/반복 버튼을 벡터 아이콘과 원형 터치 컨트롤로 통일.
 - Music Center: 별도 음악 설정, 공식 Google Identity Services OAuth 토큰 모델, YouTube Data API v3 검색/내 재생목록, 최근 선택 기록, 공식 YouTube IFrame API 플레이어. 공유 링크 보조 기능. 로컬 음악 파일 기능 삭제. Premium 혜택은 임베드에서 보장되지 않음. 일부 영상은 외부 재생이 제한됨.
 - 화면 유지: 지원 기기에서 Screen Wake Lock을 요청. 시작 후 3시간 또는 프랑스 22:00 중 먼저 도달하는 조건에 해제하고 내장 플레이어를 일시 정지하며 어두운 화면 표시. iPad 자동 잠금 2분 권장. 외부 YouTube 앱 재생은 제어하지 않음.
 - Google 인증 토큰은 메모리에만 유지하고 OAuth Client ID와 선택 API 키는 기기 내 localStorage. 공개 GitHub 저장소에 개인 인증값을 넣지 않음. 사적인 Google 데이터는 업로드하지 않음.
