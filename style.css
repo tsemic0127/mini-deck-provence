@@ -74,7 +74,7 @@ header,footer{min-height:0;height:100%}.hero,.lower,.world,.weathers,.weather,.m
 .quote-change{color:var(--muted);font-size:16px;font-weight:600;line-height:1.1}
 .quote-change.up{color:#7bd6b1}.quote-change.down{color:#f18a86}
 .quote-card .source{font-size:10px;line-height:13px;padding:2px 0}
-.ticker-fallback{height:80px;position:relative;min-height:64px;overflow:hidden}
+.ticker-fallback{height:101px;position:relative;min-height:90px;overflow:hidden;background:#131722;border-radius:6px}
 .ticker-fallback .tradingview-widget-container{height:100%;width:100%}.ticker-fallback iframe{border:0}
 .frame-dialog{max-width:660px;width:100%;padding:20px}.frame-dialog #frameAlbumName{min-width:0;width:48%;background:#151923;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--cream);font-size:16px}.frame-dialog h3{margin:12px 0 6px;font-size:16px}
 .album-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.album-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
