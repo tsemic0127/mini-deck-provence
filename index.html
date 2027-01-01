@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Mini Deck">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>Mini Deck · Provence V2</title>
-<link rel="stylesheet" href="./style.css?v=2.2">
+<title>Mini Deck · Provence V3</title>
+<link rel="stylesheet" href="./style.css?v=3.0">
 </head>
 <body>
 <div id="wall" class="wall"></div><div class="shade"></div>
@@ -23,18 +23,34 @@
 <section class="weather glass"><div class="card-top"><span>SEOUL</span><span id="krIcon" class="weather-symbol">◌</span></div><div id="krTemp" class="temperature">—°</div><div id="krCondition" class="condition">날씨 불러오는 중…</div><div id="krRange" class="weather-range">— / —</div><div id="krStatus" class="weather-source">Open-Meteo</div></section>
 </div>
 </section>
+<section id="musicCenter" class="glass music-center" hidden aria-label="음악 전용 설정">
+<div class="center-heading"><div><h2>Music Center</h2><p>YouTube 음악 검색 및 재생목록</p></div><button id="closeMusic" class="small-btn">← Dashboard</button></div>
+<div class="center-content">
+<aside class="music-side">
+<div class="account-panel"><b>Google 계정</b><p id="accountStatus">연결되지 않음</p><button class="action" id="googleConnect">Google 계정 연결</button><button class="small-btn" id="googleDisconnect" hidden>연결 해제</button></div>
+<button class="center-nav active" id="searchTab">⌕ 검색</button><button class="center-nav" id="listTab">☷ 내 재생목록</button><button class="center-nav" id="recentTab">↶ 최근 선택</button><a class="center-nav" href="https://music.youtube.com/" target="_blank" rel="noopener">↗ YouTube Music 열기</a>
+<details id="apiConfig"><summary>최초 연결 설정</summary><p>Google Cloud에서 발급한 웹 OAuth Client ID를 입력하세요. API 키는 선택 사항입니다. 이 기기에만 저장됩니다.</p><form id="apiForm"><label for="clientId">OAuth Client ID</label><input id="clientId" type="text" autocapitalize="off" autocomplete="off" placeholder="…apps.googleusercontent.com"><label for="apiKey">YouTube API 키 (선택)</label><input id="apiKey" type="password" autocomplete="off" placeholder="API key"><button class="small-btn" type="submit">저장</button></form><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console ↗</a></details>
+</aside>
+<div class="music-library">
+<form id="searchForm"><input id="musicQuery" type="search" placeholder="노래 · 가수 · 재생목록 검색" required><button class="action" type="submit">검색</button></form>
+<div class="library-head"><h3 id="libraryTitle">음악 검색</h3><span id="libraryStatus" role="status">Google 계정을 연결하세요.</span></div>
+<div id="musicResults" class="music-results"></div>
+<button id="moreResults" class="small-btn" hidden>더 보기</button>
+<details id="linkFallback"><summary>공유 링크로 선택 (보조 기능)</summary><form id="ytForm"><input type="url" id="ytUrl" placeholder="https://music.youtube.com/…" aria-label="YouTube 링크" required><button class="action" type="submit">선택</button></form><p id="ytError" role="status"></p><button id="clearYoutube" class="small-btn">저장된 음악 삭제</button></details>
+<p class="hint">일부 콘텐츠는 YouTube 외부 재생이 제한됩니다. Premium 혜택은 내장 플레이어에 보장되지 않습니다.</p>
+</div></div></section>
 <section class="lower">
 <div class="music glass">
 <div class="card-top"><span>♫ &nbsp; MUSIC</span><button id="musicSource" class="small-btn" aria-label="음악 설정">설정</button></div>
-<div id="musicMain"><div class="track"><div class="album" id="album">♫</div><div class="track-text"><div id="trackTitle">Your listening space</div><div id="trackSub">YouTube 링크 또는 음악 파일 추가</div></div></div>
+<div id="musicMain"><div class="track"><div class="album" id="album">♫</div><div class="track-text"><div id="trackTitle">Your listening space</div><div id="trackSub">Music Center에서 음악 선택</div></div></div>
 <div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치" disabled><span id="duration">0:00</span></div></div>
 <div id="ytPlayerBox" hidden><div id="ytPlayer"></div><div id="ytStatus" aria-live="polite"></div></div>
-<div class="transport"><button id="prev" class="icon" aria-label="이전 곡">⏮</button><button id="play" class="play" aria-label="재생">▶</button><button id="next" class="icon" aria-label="다음 곡">⏭</button></div>
+<div class="transport"><button id="repeat" class="icon minor" aria-label="반복" aria-pressed="false">↻</button><button id="prev" class="icon" aria-label="이전 곡">⏮</button><button id="play" class="play" aria-label="재생">▶</button><button id="next" class="icon" aria-label="다음 곡">⏭</button></div>
 <a id="ytExternal" target="_blank" rel="noopener" hidden>YouTube에서 열기</a>
-<audio id="audio" preload="metadata"></audio>
+
 </div>
-<section class="market glass"><div class="card-top"><b>KOSPI</b><span>KRX · 1D</span></div><div id="kospiChart" class="chart kospi-chart"><a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener"><img id="kospiImage" alt="KOSPI 지수 및 투자자별 수급 장중 차트"></a><span id="kospiStatus" hidden>차트를 불러올 수 없습니다</span></div><a class="source" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener">네이버 금융 · 녹색: KOSPI · 지연 가능</a></section>
-<section class="market glass"><div class="card-top"><b>SOXL</b><span>NYSE Arca · 1D</span></div><div id="soxlChart" class="chart"></div><a class="source" href="https://www.tradingview.com/symbols/AMEX-SOXL/" target="_blank" rel="noopener">TradingView · 시세 지연 가능</a></section>
+<section class="market glass"><div class="card-top"><b>KOSPI</b><span>KRX · 1D</span></div><div id="kospiChart" class="chart kospi-chart market-fallback"><div id="kospiUnified" class="unified-chart" hidden></div><a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener"><img id="kospiImage" alt="KOSPI 지수 및 투자자별 수급 장중 차트"></a><span id="kospiStatus" hidden>차트를 불러올 수 없습니다</span></div><a class="source" id="kospiSource" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener">네이버 금융 · 녹색: KOSPI · 지연 가능</a></section>
+<section class="market glass"><div class="card-top"><b>SOXL</b><span>NYSE Arca · 1D</span></div><div id="soxlChart" class="chart"><div id="soxlUnified" class="unified-chart" hidden></div></div><a id="soxlSource" class="source" href="https://www.tradingview.com/symbols/AMEX-SOXL/" target="_blank" rel="noopener">TradingView · 시세 지연 가능</a></section>
 </section>
 <footer><span id="footTime">Europe/Paris</span><nav><button id="homeBtn" class="nav active">◉ <span>Dashboard</span></button><button id="ambientBtn" class="nav">◫ <span>Ambient</span></button><button id="musicBtn" class="nav">♫ <span>Music</span></button></nav><button id="nightBtn" class="nav night">☾ <span>Night</span></button></footer>
 </main>
@@ -49,11 +65,12 @@
 <div class="setting-row"><div><b>움직이는 배경</b><small>느린 확대·이동 효과</small></div><button class="toggle" id="motion" role="switch" aria-checked="true" aria-label="움직이는 배경"></button></div>
 <div class="setting-row"><div><b>화면 유지</b><small id="wakeStatus">최대 3시간 · 프랑스 22:00 종료</small></div><button class="toggle" id="wakeToggle" role="switch" aria-checked="true" aria-label="화면 유지"></button></div>
 <div class="setting-row"><div><b>유지 시간 새로 시작</b><small>22:00 이후에는 유지하지 않습니다.</small></div><button class="action" id="wakeRestart">3시간 시작</button></div>
-<div class="setting-row"><div><b>음악 파일</b><small>MP3, M4A 등 iPad에서 지원하는 형식</small></div><label class="action">음악 선택<input type="file" id="audioFiles" accept="audio/*,.mp3,.m4a,.aac,.wav" multiple hidden></label></div>
-<div class="setting-row"><div><b>YouTube 음악 링크</b><small>동영상 또는 재생목록 · 저장 후 메인 ▶ 재생</small></div></div>
-<form id="ytForm"><input type="url" id="ytUrl" placeholder="https://youtube.com/watch?v=…" aria-label="YouTube 링크" required><button class="action" type="submit">저장</button></form><p id="ytError" role="status"></p><button id="clearYoutube" class="small-btn">저장된 링크 삭제</button><p class="hint">YouTube 외부 재생이 차단되는 영상은 공식 사이트에서 재생하세요. 사진·로컬 음악 파일은 새로고침하면 다시 선택해야 합니다. 아이패드 자동 잠금을 2분으로 지정하면 화면 유지 해제 후 잠깁니다. iPadOS 정책에 따라 Wake Lock이 지원되지 않을 수 있습니다.</p>
+<div class="setting-row"><div><b>통합 차트 데이터 (선택)</b><small>개인용 Twelve Data API 키 · 해당 종목 지원 여부에 따라 기존 차트 사용</small></div></div>
+<form id="marketForm"><input type="password" id="marketKey" autocomplete="off" placeholder="Twelve Data API key" aria-label="개인용 시세 API 키"><button class="action" type="submit">저장</button></form><p id="marketStatus" class="hint">무료 기본 차트 사용 중</p>
+<div class="setting-row"><div><b>음악 전용 설정</b><small>Google 로그인 · 검색 · 재생목록</small></div><button id="openMusicFromSettings" class="action">Music Center</button></div>
+<p class="hint">아이패드 자동 잠금을 2분으로 지정하면 화면 유지 해제 후 잠깁니다. iPadOS 정책에 따라 Wake Lock 지원 여부가 다를 수 있습니다.</p>
 </div></section>
 <div id="sleepOverlay" hidden><button id="resumeDeck">화면 다시 켜기</button><small id="sleepReason">화면 유지 종료</small></div>
 <div id="toast" role="status" hidden></div>
-<script src="./app.js?v=2.2"></script>
+<script src="./app.js?v=3.0"></script>
 </body></html>
