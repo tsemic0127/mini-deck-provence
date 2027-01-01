@@ -314,3 +314,7 @@ body:not(.ambient) #deck.layout-v35:not(.music-view):not(.layout-editing) .marke
 .stock-key-form{display:flex;gap:6px;align-items:center;margin-bottom:8px}
 .stock-key-form input{flex:1;min-width:0;padding:9px;border-radius:8px;border:1px solid var(--line);background:#121822;color:var(--cream)}
 #stockApiConfig .setting-row span,#stockApiConfig .setting-row a{font-size:12px}
+/* Extra-narrow vertical cards: flag above the country/city prevents cramped labels. */
+#deck.layout-v35 [data-direction=vertical] .clock-identity,#deck.layout-v35 [data-direction=vertical] .weather-identity{flex-direction:column;gap:calc(1px * var(--fit));align-self:center;max-width:100%}
+#deck.layout-v35 [data-direction=vertical] .clock-labels,#deck.layout-v35 [data-direction=vertical] .weather-labels{max-width:100%;width:100%;text-align:center}
+#deck.layout-v35 [data-direction=vertical] .fit-content .clock-town,#deck.layout-v35 [data-direction=vertical] .fit-content .weather-place{text-align:center;letter-spacing:0;font-size:calc(10px * var(--fit));overflow-wrap:anywhere}
