@@ -1,23 +1,19 @@
-# Mini Deck · Provence
+# Mini Deck · Provence V2
 
-iPad 6세대, iPadOS 17용 경량 4:3 가로형 대시보드. 외부 라이브러리나 빌드 도구 없이 실행합니다.
+iPad 6세대 가로형 4:3 데스크 대시보드. GitHub Pages 정적 웹앱.
 
-## GitHub Pages 무료 배포
+- 현재 시각: 마노스크 · 서울 · 런던 아날로그 세계 시계와 DST 자동 반영.
+- 날씨: Open-Meteo 모델 예보 (마노스크, 서울). 15분 갱신, 실패 시 저장된 예보 표시.
+- 배경: Wikimedia Commons 추천 풍경 사진, 공개 라이선스·작가·출처 링크 표시. 1024px 썸네일을 한 장씩 받아 정해진 간격으로 교체. 인터넷 장애 시 기본 사진 대체. 설정에서 사진 주제와 개인 사진 선택.
+- 주식: TradingView 공식 Mini Chart, KRX:KOSPI 및 AMEX:SOXL. 제공처/거래소별 지연 및 표시 제한 가능.
+- 음악: YouTube의 공식 iFrame Player API를 통해 사용자가 지정한 동영상 또는 목록을 메인 화면에 표시. 링크를 로컬에 저장. ▶ 재생·일시 정지, 재생목록 이전/다음. 외부 재생이나 자동 재생이 차단되면 영상 자체 재생 버튼 또는 YouTube 링크 사용. MP3/M4A 등 로컬 파일도 지원.
+- 화면 유지: 지원 기기에서 Screen Wake Lock을 요청. 시작 후 3시간 또는 프랑스 22:00 중 먼저 도달하는 조건에 해제하고 음악을 정지하며 어두운 화면을 표시. iPad 자동 잠금 2분 권장. 웹앱이 직접 OS 잠금/전원 제어를 하지는 못하며, Safari/홈 화면 실행 모드 및 OS 정책에 따라 Wake Lock 지원이 다를 수 있음.
+- 개인 사진·로컬 음악은 업로드하지 않으며 재접속 시 다시 선택. 설정과 YouTube 링크는 기기 내 로컬에 저장. 외부 API 연결 시 해당 서비스에 표준 접속 정보가 전송될 수 있음.
 
-1. GitHub에서 새 **Public** repository를 만든다 (예: mini-deck).
-2. 이 ZIP을 압축 해제하고 안의 모든 파일(특히 index.html)을 저장소의 main 브랜치 루트에 올린다.
-3. Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root) → Save.
-4. Pages에서 표시되는 HTTPS 주소를 iPad Safari로 연다. 공유 → 홈 화면에 추가.
-5. 가로 방향으로 사용하고 필요하면 iPad 설정 → 디스플레이 및 밝기 → 자동 잠금을 조정한다.
+## 설치
 
-## 기능
-- Europe/Paris 실시간 시계와 날짜
-- Open-Meteo의 Manosque 날씨 예보 (모델 기반, 15분 간격 갱신)
-- 기본 풍경, 사용자 사진 슬라이드쇼, 느린 확대 효과, 야간 모드
-- 사용자가 선택한 음악 파일 재생, 이전/다음, 반복, 음소거, 탐색
-- 사용자가 추가한 YouTube 링크의 공식 임베드 플레이어 (동영상/재생목록)
-- 오프라인 기본 화면 캐시, 기본 설정 로컬 저장
+Safari에서 https://tsemic0127.github.io/mini-deck-provence/ 접속 → 공유 → 홈 화면에 추가. 가로 방향 사용. 설정 → 디스플레이 및 밝기 → 자동 잠금 2분 권장.
 
-사진·음악 원본은 서버에 업로드되지 않으며 새로고침하면 다시 선택해야 한다.
-YouTube는 자동 재생 및 외부 임베드가 제한될 수 있다. 음악은 초기 사용자 조작이 필요할 수 있다. iPad 실기기에서 최종 테스트 권장.
-날씨 데이터: https://open-meteo.com/
+날씨: https://open-meteo.com/
+풍경: https://commons.wikimedia.org/
+시세: https://www.tradingview.com/
