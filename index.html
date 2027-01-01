@@ -9,15 +9,15 @@
 <meta name="apple-mobile-web-app-title" content="Mini Deck">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>Mini Deck · Provence V3.2</title>
-<link rel="stylesheet" href="./style.css?v=3.2">
+<title>Mini Deck · Provence V3.3</title>
+<link rel="stylesheet" href="./style.css?v=3.3">
 </head>
 <body>
 <div id="wall" class="wall"></div><div class="shade"></div>
 <main id="deck">
 <header><div class="brand"><span class="sunmark">✳</span> MINI DECK <span class="divider">/</span> PROVENCE</div><div class="header-right"><span id="wakeBadge" title="화면 유지 상태">☼ 준비 중</span><span id="connection"><i></i> ONLINE</span><button id="settingsBtn" class="icon" aria-label="설정" title="설정">⚙</button></div></header>
 <section class="hero">
-<div class="world glass"><div class="clocks" id="clocks"></div><div id="date" class="date">—</div></div>
+<div class="world glass"><div class="clocks" id="clocks"><div class="clock-unit" id="clock-fr" role="group" aria-label="프랑스 MANOSQUE"><div class="clock-country"><svg class="clock-flag" viewBox="0 0 90 60" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h90v60H0z"/><path fill="#000091" d="M0 0h30v60H0z"/><path fill="#e1000f" d="M60 0h30v60H60z"/></svg><span>프랑스</span></div><div class="clock-town">MANOSQUE</div><time class="clock-readout" id="time-fr">--:--</time><div class="clock-local-date" id="day-fr">—</div></div><div class="clock-unit" id="clock-kr" role="group" aria-label="한국 SEOUL"><div class="clock-country"><svg class="clock-flag" viewBox="0 0 90 60" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h90v60H0z"/><g transform="translate(45 30) rotate(33.69)"><circle r="15" fill="#0047a0"/><path d="M-15 0 A15 15 0 0 1 15 0 A7.5 7.5 0 0 1 0 0 A7.5 7.5 0 0 0 -15 0Z" fill="#cd2e3a"/></g><g stroke="#111" stroke-width="2.3" fill="none"><g transform="translate(18 12) rotate(-56.31)"><path d="M-7.5 -4h15M-7.5 0h15M-7.5 4h15"/></g><g transform="translate(72 48) rotate(-56.31)"><path d="M-7.5 -4h6M1.5 -4h6M-7.5 0h6M1.5 0h6M-7.5 4h6M1.5 4h6"/></g><g transform="translate(72 12) rotate(56.31)"><path d="M-7.5 -4h6M1.5 -4h6M-7.5 0h15M-7.5 4h6M1.5 4h6"/></g><g transform="translate(18 48) rotate(56.31)"><path d="M-7.5 -4h15M-7.5 0h6M1.5 0h6M-7.5 4h15"/></g></g></svg><span>한국</span></div><div class="clock-town">SEOUL</div><time class="clock-readout" id="time-kr">--:--</time><div class="clock-local-date" id="day-kr">—</div></div><div class="clock-unit" id="clock-uk" role="group" aria-label="영국 LONDON"><div class="clock-country"><svg class="clock-flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="ukFlagClip"><path d="M0 0h60v30H0z"/></clipPath><g clip-path="url(#ukFlagClip)"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0 0 30"/><path fill="#c8102e" d="M0 0 30 15 0 3.35zM60 30 30 15 60 26.65zM60 0 30 15 53.3 0zM0 30 30 15 6.7 30z"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></g></svg><span>영국</span></div><div class="clock-town">LONDON</div><time class="clock-readout" id="time-uk">--:--</time><div class="clock-local-date" id="day-uk">—</div></div></div><div id="date" class="date">—</div></div>
 <div class="weathers">
 <section class="weather glass"><div class="card-top"><span>MANOSQUE</span><span id="frIcon" class="weather-symbol">◌</span></div><div id="frTemp" class="temperature">—°</div><div id="frCondition" class="condition">날씨 불러오는 중…</div><div id="frRange" class="weather-range">— / —</div><div id="frStatus" class="weather-source">Open-Meteo</div></section>
 <section class="weather glass"><div class="card-top"><span>SEOUL</span><span id="krIcon" class="weather-symbol">◌</span></div><div id="krTemp" class="temperature">—°</div><div id="krCondition" class="condition">날씨 불러오는 중…</div><div id="krRange" class="weather-range">— / —</div><div id="krStatus" class="weather-source">Open-Meteo</div></section>
@@ -93,6 +93,6 @@
 </div></section>
 <div id="sleepOverlay" hidden><button id="resumeDeck">화면 다시 켜기</button><small id="sleepReason">화면 유지 종료</small></div>
 <div id="toast" role="status" hidden></div>
-<script src="./app.js?v=3.2"></script>
-<script src="./frame.js?v=3.2"></script>
+<script src="./app.js?v=3.3"></script>
+<script src="./frame.js?v=3.3"></script>
 </body></html>
