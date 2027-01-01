@@ -219,3 +219,55 @@ body:not(.ambient) #deck.layout-v35:not(.music-view){padding:8px 10px 22px;grid-
 .stock-quotes[data-count="2"] .stock-row,.stock-quotes[data-count="3"] .stock-row{min-height:72px;flex-basis:72px}
 .stock-row{background:#131722}
 .stock-row .tradingview-widget-container{background:#131722}
+
+/* V3.6: title-free cards, measured typography, readable country flags and stock quotes. */
+#deck [data-widget]>button[hidden],#deck [data-widget]>.card-top{display:none!important}
+#deck.layout-v35 .world,#deck.layout-v35 .weather-combined{padding:5px 8px;gap:2px;justify-content:center}
+#deck.layout-v35 .world .clocks,#deck.layout-v35 .weather-cities{flex:1;min-height:0;width:100%;align-items:stretch;grid-auto-rows:minmax(0,1fr)}
+#deck.layout-v35 .world .clock-unit,#deck.layout-v35 .weather-unit{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;min-width:0;height:100%;padding:2px 4px;gap:0;overflow:visible}
+#deck .fit-content{--fit:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3px * var(--fit));width:100%;flex:none;min-width:0}
+.clock-identity,.weather-identity{display:flex;align-items:center;justify-content:center;gap:calc(6px * var(--fit));max-width:100%;min-width:0}
+.flag-mark{width:calc(43px * var(--fit));height:calc(32px * var(--fit));font-size:calc(35px * var(--fit));line-height:1;flex:none;display:grid;place-items:center}
+.flag-mark svg{display:block;width:100%;height:100%}
+.clock-labels,.weather-labels{min-width:0;text-align:left;overflow-wrap:anywhere}
+#deck.layout-v35 .world .fit-content .clock-country,#deck .fit-content .weather-country{font-size:calc(13px * var(--fit));line-height:1.13;white-space:normal;overflow:visible;letter-spacing:0;font-weight:600;display:block}
+#deck.layout-v35 .world .fit-content .clock-town,#deck .fit-content .weather-place{font-size:calc(13px * var(--fit));line-height:1.12;white-space:normal;overflow:visible;overflow-wrap:anywhere;letter-spacing:.3px;text-overflow:clip}
+body #deck.layout-v35 .world .fit-content .clock-readout{font-size:calc(39px * var(--fit));line-height:1;white-space:nowrap;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+body.ambient #deck.layout-v35 .world .fit-content .clock-readout{font-size:calc(39px * var(--fit))}
+body #deck.layout-v35 .world .fit-content .clock-local-date{font-size:calc(13px * var(--fit));line-height:1.15;white-space:nowrap}
+#deck .fit-content .weather-reading{gap:calc(5px * var(--fit));white-space:nowrap}
+#deck .fit-content .weather-reading .weather-symbol{font-size:calc(25px * var(--fit));line-height:1}
+#deck .fit-content .weather-reading .temperature{font-size:calc(38px * var(--fit));line-height:1;letter-spacing:-.04em}
+.weather-details{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:calc(2px * var(--fit)) calc(7px * var(--fit));max-width:100%}
+#deck .fit-content .condition,#deck .fit-content .weather-range,#deck .fit-content .weather-city-status{font-size:calc(12px * var(--fit));line-height:1.15;margin:0;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+#deck .fit-content .weather-city-status{font-size:calc(9px * var(--fit));display:block}
+#deck .fit-content .weather-city-status[hidden]{display:none}
+#deck.layout-v35 .weather-combined .weather-credit{display:block;font-size:9px;line-height:1;flex:none;overflow:visible}
+body.ambient #deck.layout-v35 .world .clocks{grid-auto-rows:auto;align-items:center}
+body.ambient #deck.layout-v35 .world .clock-unit{height:auto}
+#deck.layout-v35 .frame{padding:7px;gap:5px}
+#deck .stock-quotes{--stock-scale:.7;--stock-row-height:70.7px;--stock-stage-width:238px;gap:5px;flex:1;min-height:0;overflow:auto}
+#deck .stock-quotes .stock-row{min-height:var(--stock-row-height);height:var(--stock-row-height);flex:0 0 var(--stock-row-height);position:relative;overflow:hidden}
+#deck .stock-stage{position:relative;width:var(--stock-stage-width);height:var(--stock-row-height);margin:0 auto}
+#deck .stock-stage .tradingview-widget-container{position:absolute;inset:0 auto auto 0;width:340px!important;height:101px!important;transform-origin:top left;transform:scale(var(--stock-scale))}
+#deck .stock-stage iframe{width:340px!important;height:101px!important;border:0}
+#deck .stock-stage .tradingview-widget-container__widget{width:340px!important;height:101px!important}
+#deck .stock-row.stock-failed .stock-retry{z-index:2}
+#deck [data-widget]:focus-visible{outline:2px solid #a4e8d8;outline-offset:-2px}
+/* Compact transport: the official video stays visible in a separate dock, never hidden during playback. */
+.compact-dock-actions{display:none}
+#deck .music.music-compact{justify-content:center;align-items:center;padding:3px 5px;gap:0}
+#deck .music.music-compact #musicMain,#deck .music.music-compact #ytExternal{display:none!important}
+#deck .music.music-compact .transport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr) repeat(2,minmax(0,1fr));gap:3px;width:100%;max-width:320px;height:40px;min-height:0;align-items:center}
+#deck .music.music-compact .transport .icon,#deck .music.music-compact .transport .play{width:min(100%,40px);height:36px;min-width:0;min-height:0;justify-self:center}
+#deck .music.music-compact .transport .play{height:40px;width:min(100%,44px)}
+#deck .music.music-compact .transport svg{width:20px;height:20px}
+#deck .music.music-compact #ytPlayerBox:not([hidden]){position:fixed;z-index:18;right:16px;bottom:72px;width:min(320px,calc(100vw - 32px));height:246px;min-height:246px;max-height:none;display:grid;grid-template-rows:200px 16px 28px;gap:0;padding:0 6px;background:#171b26;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 26px #0009}
+#deck .music.music-compact #ytPlayerBox iframe{height:200px!important;width:100%;min-width:200px;min-height:200px}
+#deck .music.music-compact .compact-dock-actions{display:flex;align-items:center;justify-content:space-between;font-size:11px;padding:0 4px;gap:8px}
+.compact-dock-actions .small-btn{font-size:11px;min-height:24px;padding:3px 7px}
+#deck .music.music-compact[data-widget-rows="1"]{overflow:visible}
+#deck .music.music-compact{overflow:visible!important}
+#deck .stock-stage iframe{pointer-events:none}
+#deck .music.music-compact #ytPlayerBox:not([hidden]){z-index:8;height:252px;min-height:252px;grid-template-rows:200px 18px 30px}
+#deck .music.music-compact.dock-left #ytPlayerBox:not([hidden]){left:16px;right:auto}
