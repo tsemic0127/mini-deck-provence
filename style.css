@@ -214,3 +214,8 @@ body:not(.ambient) #deck.layout-v35:not(.music-view){padding:8px 10px 22px;grid-
 #deck.layout-editing .widget-size{display:none}
 #deck.layout-editing #footTime{display:none}
 }
+.stock-quotes{justify-content:flex-start}
+.stock-quotes[data-count="1"] .stock-row{min-height:84px;flex-basis:84px}
+.stock-quotes[data-count="2"] .stock-row,.stock-quotes[data-count="3"] .stock-row{min-height:72px;flex-basis:72px}
+.stock-row{background:#131722}
+.stock-row .tradingview-widget-container{background:#131722}
