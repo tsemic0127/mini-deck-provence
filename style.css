@@ -271,3 +271,6 @@ body.ambient #deck.layout-v35 .world .clock-unit{height:auto}
 #deck .stock-stage iframe{pointer-events:none}
 #deck .music.music-compact #ytPlayerBox:not([hidden]){z-index:8;height:252px;min-height:252px;grid-template-rows:200px 18px 30px}
 #deck .music.music-compact.dock-left #ytPlayerBox:not([hidden]){left:16px;right:auto}
+/* The widget's 101px iframe has a blank lower margin; clip only the unused space. */
+#deck .stock-stage{overflow:hidden}
+#deck .stock-quotes{--stock-row-height:49px}

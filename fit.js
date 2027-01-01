@@ -18,7 +18,7 @@ function fitUnit(unit){
 function fitStocks(){
   var host=document.getElementById('stockQuotes'),rows=host.querySelectorAll('.stock-row'),n=rows.length;
   if(!n||!host.clientWidth||!host.clientHeight)return;
-  var width=340,height=101,gap=5,sw=host.clientWidth/width,sh=(host.clientHeight-gap*(n-1))/n/height;
+  var width=340,height=70,gap=5,sw=host.clientWidth/width,sh=(host.clientHeight-gap*(n-1))/n/height;
   var scale=Math.min(sw,1.35,Math.max(.60,sh));
   if(n*height*scale+gap*(n-1)>host.clientHeight+1)scale=Math.min((host.clientWidth-12)/width,scale);
   scale=Math.max(.1,scale);

@@ -74,6 +74,7 @@ if(changed&&isSmall&&musicMode==='youtube'&&$('play').dataset.playing!=='true')s
 if((changed||!syncMusicSize.initialized)&&!isSmall&&musicMode==='none'&&parseYoutube(settings.youtube||'')&&!document.body.classList.contains('ambient'))mountYoutube(parseYoutube(settings.youtube),false);syncMusicSize.initialized=true;
 }
 window.MiniDeckMusic={layoutChanged:function(){requestAnimationFrame(syncMusicSize);}};
+if('MutationObserver' in window){var overlayWatch=new MutationObserver(function(){if(compact&&musicMode==='youtube'&&['settings','widgetDialog','frameDialog','layoutDialog','sleepOverlay'].some(function(id){return !$(id).hidden;}))stopCompactPlayer();});['settings','widgetDialog','frameDialog','layoutDialog','sleepOverlay'].forEach(function(id){overlayWatch.observe($(id),{attributes:true,attributeFilter:['hidden']});});}
 bind('dockClose',stopCompactPlayer);
 function openMusic(){ambient(false);$('settings').hidden=true;$('musicCenter').hidden=false;$('deck').classList.add('music-view');requestAnimationFrame(syncMusicSize);}
 function closeMusic(){$('musicCenter').hidden=true;$('deck').classList.remove('music-view');requestAnimationFrame(syncMusicSize);}
