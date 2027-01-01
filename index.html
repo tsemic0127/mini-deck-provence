@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon.png">
 <title>Mini Deck · Provence V2</title>
-<link rel="stylesheet" href="./style.css?v=2">
+<link rel="stylesheet" href="./style.css?v=2.1">
 </head>
 <body>
 <div id="wall" class="wall"></div><div class="shade"></div>
@@ -33,15 +33,15 @@
 <a id="ytExternal" target="_blank" rel="noopener" hidden>YouTube에서 열기</a>
 <audio id="audio" preload="metadata"></audio>
 </div>
-<section class="market glass"><div class="card-top"><b>KOSPI</b><span>KRX · 1D</span></div><div id="kospiChart" class="chart"></div><a class="source" href="https://www.tradingview.com/symbols/KRX-KOSPI/" target="_blank" rel="noopener">TradingView · 시세 지연 가능</a></section>
+<section class="market glass"><div class="card-top"><b>KOSPI</b><span>TVC · 1D</span></div><div id="kospiChart" class="chart"></div><a class="source" href="https://www.tradingview.com/symbols/TVC-KOSPI/" target="_blank" rel="noopener">TradingView · 시세 지연 가능</a></section>
 <section class="market glass"><div class="card-top"><b>SOXL</b><span>NYSE Arca · 1D</span></div><div id="soxlChart" class="chart"></div><a class="source" href="https://www.tradingview.com/symbols/AMEX-SOXL/" target="_blank" rel="noopener">TradingView · 시세 지연 가능</a></section>
 </section>
 <footer><span id="footTime">Europe/Paris</span><nav><button id="homeBtn" class="nav active">◉ <span>Dashboard</span></button><button id="ambientBtn" class="nav">◫ <span>Ambient</span></button><button id="musicBtn" class="nav">♫ <span>Music</span></button></nav><button id="nightBtn" class="nav night">☾ <span>Night</span></button></footer>
 </main>
-<a id="photoCredit" class="photo-credit" target="_blank" rel="noopener">Photo: Mini Deck</a>
+<div class="photo-credit"><a id="photoCredit" target="_blank" rel="noopener">Photo: Mini Deck</a> <a id="photoLicense" target="_blank" rel="noopener" hidden></a></div>
 <button id="exitAmbient" class="return glass" hidden>↩ Dashboard</button>
 <section class="overlay" id="settings" hidden><div class="dialog glass" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="dialog-head"><h2 id="settingsTitle">Mini Deck 설정</h2><button class="icon" id="closeSettings" aria-label="닫기">×</button></div>
-<div class="setting-row"><div><b>자동 풍경 사진</b><small id="photoStatus">Wikimedia Commons 추천 풍경</small></div><select id="photoMode" aria-label="풍경 모드"><option value="online">인터넷 자동</option><option value="default">기본 풍경</option><option value="local">내 사진</option></select></div>
+<div class="setting-row"><div><b>자동 풍경 사진</b><small id="photoStatus">Openverse 공개 라이선스 풍경</small></div><select id="photoMode" aria-label="풍경 모드"><option value="online">인터넷 자동</option><option value="default">기본 풍경</option><option value="local">내 사진</option></select></div>
 <div class="setting-row"><div><b>풍경 테마</b><small>공개 라이선스 사진 · 작가/출처 표시</small></div><select id="photoTheme"><option value="all">세계 풍경</option><option value="mountains">산 / 알프스</option><option value="landscapes">전원 풍경</option></select></div>
 <div class="setting-row"><div><b>사진 전환</b><small>현재 배경을 바로 바꾸기</small></div><button class="action" id="photoNext">다음 사진</button></div>
 <div class="setting-row"><div><b>내 사진 슬라이드쇼</b><small>선택한 사진은 이 기기에만 저장됩니다.</small></div><label class="action">사진 선택<input type="file" id="imageFiles" accept="image/*" multiple hidden></label></div>
@@ -55,5 +55,5 @@
 </div></section>
 <div id="sleepOverlay" hidden><button id="resumeDeck">화면 다시 켜기</button><small id="sleepReason">화면 유지 종료</small></div>
 <div id="toast" role="status" hidden></div>
-<script src="./app.js?v=2"></script>
+<script src="./app.js?v=2.1"></script>
 </body></html>
