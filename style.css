@@ -274,3 +274,43 @@ body.ambient #deck.layout-v35 .world .clock-unit{height:auto}
 /* The widget's 101px iframe has a blank lower margin; clip only the unused space. */
 #deck .stock-stage{overflow:hidden}
 #deck .stock-quotes{--stock-row-height:49px}
+
+/* V3.7: consistent native font, bleed-to-edge photo, responsive direction and native quotes. */
+:root{--deck-font:'Avenir Next','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+body,button,input,select,textarea{font-family:var(--deck-font)}
+body #deck.layout-v35 .world .fit-content .clock-readout{font-weight:400;letter-spacing:-.035em;color:var(--cream)}
+#deck .fit-content .weather-reading .temperature{font-weight:400}
+#deck.layout-v35 .frame[data-widget=photo]{padding:0!important;gap:0;border:0;box-shadow:none;background:transparent;border-radius:12px;position:relative;overflow:hidden}
+#deck.layout-v35 .frame .frame-photo{position:absolute;inset:0;border:0;border-radius:inherit;background:transparent}
+#deck.layout-v35 .frame .frame-controls{position:absolute;left:0;right:0;bottom:0;z-index:2;height:44px;padding:0 6px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:white;text-shadow:0 1px 5px #000;gap:4px;pointer-events:none}
+#deck.layout-v35 .frame .frame-controls button{pointer-events:auto;color:white;width:44px;height:44px;line-height:1;font-size:26px;background:none;border:0}
+#frameCaption{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+#deck.layout-v35 .frame.frame-auto-controls:not(.controls-visible) .frame-controls{opacity:0}
+#deck.layout-v35 .frame.frame-auto-controls:not(.controls-visible) .frame-controls button{pointer-events:none}
+#deck.layout-v35 .frame #frameEmpty{background:rgba(15,20,28,.76);border-radius:12px;padding:16px}
+#deck.layout-v35 .frame .frame-controls{transition:opacity .2s}
+#deck.layout-v35 .clocks[data-direction=vertical],#deck.layout-v35 .weather-cities[data-direction=vertical]{gap:0;grid-auto-rows:minmax(0,1fr)}
+#deck.layout-v35 .clocks[data-direction=vertical] .clock-unit+.clock-unit,#deck.layout-v35 .weather-cities[data-direction=vertical] .weather-unit+.weather-unit{border-left:0;border-top:1px solid var(--line)}
+#deck.layout-v35 [data-direction=vertical] .fit-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:calc(3px * var(--fit));row-gap:calc(2px * var(--fit));align-items:center;text-align:center}
+#deck.layout-v35 [data-direction=vertical] .clock-identity,#deck.layout-v35 [data-direction=vertical] .weather-identity{grid-column:1;grid-row:1 / span 2;justify-content:center;min-width:0;gap:calc(4px * var(--fit))}
+#deck.layout-v35 [data-direction=vertical] .clock-readout,#deck.layout-v35 [data-direction=vertical] .weather-reading{grid-column:2;grid-row:1;justify-self:center}
+#deck.layout-v35 [data-direction=vertical] .clock-local-date,#deck.layout-v35 [data-direction=vertical] .weather-details{grid-column:2;grid-row:2;justify-self:center}
+#deck.layout-v35 [data-direction=vertical] .weather-city-status{grid-column:2;grid-row:3}
+#deck.layout-v35 [data-direction=vertical] .flag-mark{width:calc(36px * var(--fit));height:calc(27px * var(--fit));font-size:calc(30px * var(--fit))}
+#deck.layout-v35 [data-direction=vertical] .fit-content .clock-readout{font-size:calc(34px * var(--fit))}
+#deck.layout-v35 [data-direction=vertical] .fit-content .weather-reading .temperature{font-size:calc(33px * var(--fit))}
+#deck.layout-v35 [data-direction=vertical] .fit-content .weather-reading .weather-symbol{font-size:calc(18px * var(--fit))}
+#deck.layout-v35 [data-direction=vertical] .fit-content .clock-town,#deck.layout-v35 [data-direction=vertical] .fit-content .weather-place{font-size:calc(11px * var(--fit))}
+#deck.layout-v35 .market{padding:7px 9px;gap:3px}
+body:not(.ambient) #deck.layout-v35:not(.music-view):not(.layout-editing) .market[data-widget=stock]{height:auto;max-height:100%;align-self:start}
+#deck.layout-v35 .market .stock-quotes{flex:0 1 auto;gap:0;min-height:0;overflow:auto;--quote-font:16px;--quote-row:40px}
+#deck.layout-v35 .stock-quotes .stock-row.native-quote{min-height:var(--quote-row);height:var(--quote-row);flex:0 0 var(--quote-row);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:3px;padding:3px 1px;border-radius:0;background:transparent;border-bottom:1px solid var(--line);font-size:var(--quote-font);font-weight:500;overflow:visible;font-variant-numeric:tabular-nums}
+#deck.layout-v35 .stock-quotes .stock-row.native-quote:last-child{border-bottom:0}
+.native-quote .quote-symbol{min-width:0;overflow-wrap:anywhere;line-height:1.04}
+.native-quote .quote-price,.native-quote .quote-pct{text-align:right;white-space:nowrap;font-weight:400}
+.native-quote .quote-pct.up{color:#8ee4bf}.native-quote .quote-pct.down{color:#ff9795}
+.native-quote .quote-pct.neutral{color:var(--muted)}
+#deck .stock-credit{font-size:10px;line-height:1.2;white-space:normal;overflow:visible;text-align:right;flex:none}
+.stock-key-form{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.stock-key-form input{flex:1;min-width:0;padding:9px;border-radius:8px;border:1px solid var(--line);background:#121822;color:var(--cream)}
+#stockApiConfig .setting-row span,#stockApiConfig .setting-row a{font-size:12px}
