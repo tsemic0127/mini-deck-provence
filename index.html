@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Mini Deck">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>Mini Deck · Provence V3.7.1</title>
-<link rel="stylesheet" href="./style.css?v=3.7.1">
+<title>Mini Deck · Provence V3.7.2</title>
+<link rel="stylesheet" href="./style.css?v=3.7.2">
 </head>
 <body>
 <div id="wall" class="wall"></div><div class="shade"></div>
@@ -79,9 +79,9 @@
 <div class="dialog-head"><h2 id="frameTitle">Photo Frame</h2><button class="icon" id="frameClose" aria-label="액자 설정 닫기">×</button></div>
 <p class="hint">사진은 이 iPad의 웹앱 저장소에만 저장됩니다. Instagram ZIP 또는 사진 앱에서 직접 추가할 수 있습니다.</p>
 <div class="setting-row"><div><b>앨범 이름</b><small>새 앨범 또는 기존 이름 입력</small></div><input id="frameAlbumName" maxlength="60" placeholder="예: 가족 여행" value="내 사진"></div>
-<div class="setting-row"><div><b>아이패드 사진 및 파일</b><small>JPEG · PNG · WEBP 등 지원 사진만</small></div><label class="action">사진 선택<input type="file" id="frameFiles" accept="image/*" multiple hidden></label></div>
+<div class="setting-row"><div><b>아이패드 사진 및 파일</b><small>여러 장 선택 가능 · iCloud에서 내려받은 사진은 1200px로 압축 저장</small></div><label class="action">사진 선택<input type="file" id="frameFiles" accept="image/*" multiple hidden></label></div>
 <div class="setting-row"><div><b>Instagram ZIP 가져오기</b><small>사진만 가져옵니다 · ZIP 2GB 이하 · 큰 파일은 분할 권장</small></div><label class="action">ZIP 선택<input type="file" id="frameZip" accept=".zip,application/zip,application/x-zip-compressed" hidden></label></div>
-<p id="frameStatus" role="status" class="hint">저장소 확인 중…</p>
+<p id="frameStorage" class="hint">저장 용량 확인 중…</p><p id="frameStatus" role="status" class="hint">저장소 확인 중…</p>
 <div class="setting-row"><div><b>재생 앨범</b><small>추가한 모든 앨범 또는 하나 선택</small></div><select id="frameAlbum"><option value="">전체 사진</option></select></div>
 <div class="setting-row"><div><b>사진 전환 간격</b></div><select id="frameInterval"><option value="10">10초</option><option value="30">30초</option><option value="60">1분</option><option value="300">5분</option></select></div>
 <div class="setting-row"><div><b>재생 순서</b></div><select id="frameOrder"><option value="random">무작위</option><option value="date">촬영/파일 날짜순</option></select></div>
@@ -91,9 +91,9 @@
 </div></section>
 <div id="sleepOverlay" hidden><button id="resumeDeck">화면 다시 켜기</button><small id="sleepReason">화면 유지 종료</small></div>
 <div id="toast" role="status" hidden></div>
-<script src="./app.js?v=3.7.1"></script>
-<script src="./frame.js?v=3.7.1"></script>
-<script src="./widgets.js?v=3.7.1"></script>
-<script src="./layout.js?v=3.7.1"></script>
-<script src="./fit.js?v=3.7.1"></script>
+<script src="./app.js?v=3.7.2"></script>
+<script src="./frame.js?v=3.7.2"></script>
+<script src="./widgets.js?v=3.7.2"></script>
+<script src="./layout.js?v=3.7.2"></script>
+<script src="./fit.js?v=3.7.2"></script>
 </body></html>
